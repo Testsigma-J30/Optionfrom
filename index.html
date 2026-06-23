@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Option By Index</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .field {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: inline-block;
+            width: 180px;
+            font-weight: bold;
+        }
+
+        select {
+            min-width: 250px;
+            padding: 6px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Select Option By Index</h2>
+
+<div class="field">
+    <label for="countryList">Country</label>
+    <select id="countryList">
+        <option value="">0 - Select Country</option>
+        <option value="IN">1 - India</option>
+        <option value="US">2 - United States</option>
+        <option value="JP">3 - Japan</option>
+        <option value="DE">4 - Germany</option>
+    </select>
+</div>
+
+<div class="field">
+    <label for="departmentList">Department</label>
+    <select id="departmentList">
+        <option value="">0 - Select Department</option>
+        <option value="QA">1 - QA</option>
+        <option value="DEV">2 - Development</option>
+        <option value="SUP">3 - Support</option>
+        <option value="OPS">4 - DevOps</option>
+    </select>
+</div>
+
+<div class="field">
+    <label for="priorityList">Priority</label>
+    <select id="priorityList">
+        <option value="">0 - Select Priority</option>
+        <option value="P1">1 - Critical</option>
+        <option value="P2">2 - High</option>
+        <option value="P3">3 - Medium</option>
+        <option value="P4">4 - Low</option>
+    </select>
+</div>
+
+<button id="showSelectionBtn">
+    Show Selected Values
+</button>
+
+<div id="result">
+    No option selected.
+</div>
+
+<script>
+    document
+        .getElementById("showSelectionBtn")
+        .addEventListener("click", () => {
+
+            const output = [];
+
+            document.querySelectorAll("select")
+                .forEach(select => {
+
+                    if (select.selectedIndex >= 0) {
+
+                        const label =
+                            document.querySelector(
+                                `label[for="${select.id}"]`
+                            ).textContent;
+
+                        const option =
+                            select.options[
+                                select.selectedIndex
+                            ];
+
+                        output.push(
+                            `${label}: Index=${select.selectedIndex}, Text="${option.text}"`
+                        );
+                    }
+                });
+
+            document.getElementById("result")
+                .innerHTML = output.join("<br>");
+        });
+</script>
+
+</body>
+</html>
